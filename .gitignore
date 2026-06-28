@@ -1,0 +1,130 @@
+# avfuel-sentinel .gitignore
+# started from python template, added fuel-specific stuff — Renata keep adding to this
+# last touched: sometime around the Q2 audit prep (march? april? quien sabe)
+
+# python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+wheels/
+.installed.cfg
+lib/
+lib64/
+MANIFEST
+
+# venv — DO NOT commit the venv Tobias
+.venv/
+venv/
+ENV/
+env/
+env.bak/
+venv.bak/
+.virtualenv/
+
+# dotenv / secrets
+# я серьёзно — не коммитить эти файлы
+.env
+.env.*
+.env.local
+.env.production
+*.pem
+*.key
+secrets.yaml
+secrets.yml
+local_config.py
+config.local.ini
+# the fuelmaster_creds thing from ticket #3301 — still haven't moved this to vault
+fuelmaster_creds.json
+fuelmaster_creds_PROD.json
+
+# fuel sample cache — these get HUGE and have PII (tail numbers, operator certs)
+# 절대로 커밋하지 마세요 seriously never again like the incident in February
+sample_cache/
+*.fsc
+*.fsc.gz
+*.fueldump
+local_samples/
+raw_chain_exports/
+chain_of_custody_local/
+coc_scratch/
+coc_*.local.json
+batch_import_tmp/
+
+# database
+*.sqlite
+*.sqlite3
+*.db
+sentinel.db-journal
+# TODO: ask Marcus if we still need to ignore the .litestream files
+*.litestream
+
+# logs
+logs/
+*.log
+sentinel_*.log
+ingest_errors_*.log
+# these rotated logs are like 800mb each, Gabrielle please stop committing them
+rotated/
+
+# IDE / editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+.project
+.classpath
+*.sublime-project
+*.sublime-workspace
+
+# pytest / coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+nosetests.xml
+coverage.xml
+*.cover
+
+# mypy / type checking
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# node (the dashboard frontend, don't ask why it's in the same repo — CR-2291)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+.yarn-integrity
+dist/
+.next/
+out/
+
+# docker local overrides
+docker-compose.override.yml
+.docker-data/
+
+# misc junk that keeps showing up
+*.bak
+*.tmp
+scratch/
+wip/
+NOTES.txt
+todo_personal.txt
+# 为什么这个还在这里
+legacy_importer_v1/
